@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: shopapp-postgres
+    environment:
+      POSTGRES_PASSWORD: 'Abc123456789@'
+      POSTGRES_DB: 'ShopApp'
+      POSTGRES_USER: 'postgres'
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: shopapp-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: 'admin@admin.com'
+      PGADMIN_DEFAULT_PASSWORD: 'admin'
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    restart: always
+
+  redis:
+    image: redis:7.0
+    container_name: shopapp-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+volumes:
+  postgres_data:
